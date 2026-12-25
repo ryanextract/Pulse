@@ -27,6 +27,8 @@ li{margin:4px 0}ul{padding-left:18px}svg{width:100%;height:90px;display:block}re
 .sw{display:flex;align-items:center;justify-content:space-between;gap:6px}.plan th:has(.sw){touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.sw span{flex:1;display:block;min-height:34px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;padding:6px 0}.sw button{background:#c0362c;border-color:#c0362c;color:#fff;padding:6px;line-height:0}.sw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0}.cal button{padding:6px 0;line-height:1.2}
 textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px;display:block}
+.habits{display:grid;gap:6px;margin-top:10px}.habits button{display:flex;justify-content:space-between;text-align:left}
+.hab{display:flex;gap:6px}.habits .hab button[data-sw]{flex:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hab .del{background:#c0362c;border-color:#c0362c;color:#fff;line-height:0}.hab .del svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 </style></head><body><main>
 <h1 id="title">Today</h1><div class="m" id="status">Loading your log…</div>
 <nav id="nav"></nav><div id="view"></div>
@@ -60,16 +62,16 @@ const habits=()=>{const s=data.settings;if(s?.v===2)return s.habits;
  return [...new Set([...old,'Sauna','Massage chair'])]};
 const P=t=>t.split(';').map(r=>r.split(','));
 const PLAN={
-'Chest/Back/Shoulders #1':P('Keiser Ab Machine,3,8-10,Core;Standing Calves,3,15-20,Calves;Bench Press (heavy top + 2 back-off sets),3,1-5 / 8-10,Chest;Incline Smith Machine,2,8-10,Chest;Super Pec Fly,2,10-12,Back;Lat Pulldown,2,8-10,Back;Close Grip Chest-Supported Row,2,8-10,Back;Wide Grip Chest-Supported Row,2,8-10,Back;Seated Dumbell Lateral Raises,3,8-10,Shoulders'),
-'Legs/Arms #1':P('Plate Loaded Gripper,2,8-10,Forearms;Seated Leg Curl,2,8-10,Legs;Bulgarian Split Squat,2,8-10,Legs;Leg Extension,3,8-10,Legs;Leg Press,2,8-10,Legs;Hip Thrust,2,8-10,Legs;Seated Bicep Machine,3,8-10,Biceps;Triceps,3,8-10,Triceps'),
-'Chest/Back/Shoulders #2':P('Keiser Ab Machine,3,10-12,Core;Standing Calves,3,8-10,Calves;Pull Ups,3,8-10,Back;Close-Grip T-bar Row,2,8-10,Back;Underhand High Row,2,10-12,Back;Bench,2,8-10,Chest;Incline Chest Press,2,8-10,Chest;Chest Fly,2,8-10,Chest;Modified Side Delts,3,10-15,Shoulders'),
-'Legs/Arms #2':P('Barbell Twists,2,10-12,Forearms;Seated Leg Curl,3,10-12,Legs;Belt Squat,2,8-12,Legs;Smith Machine RDL,2,8-10,Legs;Leg Extension,2,8-10,Legs;Leg Abduction,2,12-15,Legs;Leg Adduction,2,12-15,Legs;Reverse Curls,3,8-10,Biceps;Freemotion Pushdowns,3,8-10,Triceps'),
-'Chest/Back/Shoulders #3':P('Leg Raises,3,10-12,Core;Calf Extensions,3,12-15,Calves;Dumbell Incline Press,3,8-10,Chest;Flat Bench Machine,2,8-10,Chest;Dips,2,8-10,Chest;Neutral Grip Pulldown,2,10-12,Back;Wide Grip Cable Row,2,10-12,Back;Rear Delt Flys,2,12-15,Shoulders')};
+'Chest/Back/Shoulders #1':P('Keiser Ab Machine,3,8-10,Core;Standing Calves,3,15-20,Calves;Bench Press - Heavy,1,1-5,Chest;Bench Press - Back Off,2,8-10,Chest;Super Pec Fly,2,10-12,Chest;Widegrip Lat Pulldown,2,8-10,Back;Close Grip Chest-Supported Row,2,8-10,Back;Wide Grip Chest-Supported Row,2,8-10,Back;Seated Lateral Raise Machine,3,8-10,Shoulders'),
+'Legs/Arms #1':P('Plate Loaded Gripper,2,8-10,Forearms;Seated Leg Curl,2,8-10,Legs;Belt Squat,2,8-10,Legs;Leg Extension,3,8-10,Legs;Leg Press,2,8-10,Legs;Hip Thrust,2,8-10,Legs;Seated Bicep Curl Machine,3,8-10,Biceps;Overhead Tricep Extensions,3,8-10,Triceps'),
+'Chest/Back/Shoulders #2':P('Keiser Ab Machine,3,10-12,Core;Standing Calves,3,8-10,Calves;Pull Ups,3,8-10,Back;Close-Grip Two Handled Row,2,8-10,Back;Underhand High Row,2,10-12,Back;Bench,2,8-10,Chest;Incline Chest Press,2,8-10,Chest;(Low to High) Chest Fly,2,8-10,Chest;Seated Dumbell Lateral Raises,3,10-15,Shoulders'),
+'Legs/Arms #2':P('Barbell Twists,2,10-12,Forearms;Seated Leg Curl,3,10-12,Legs;Pendulum Squat,2,8-12,Legs;Smith Machine RDL,2,8-10,Legs;Leg Extension,2,8-10,Legs;Leg Abduction,2,12-15,Legs;Leg Adduction,2,12-15,Legs;Reverse Curls,3,8-10,Biceps;Freemotion Pushdowns,3,8-10,Triceps'),
+'Chest/Back/Shoulders #3':P('Leg Raises,3,10-12,Core;Calf Extensions,3,12-15,Calves;Smith Machine Incline Press (30°),3,8-10,Chest;Flat Bench Machine,2,8-10,Chest;Dips,2,8-10,Chest;Neutral Grip Pulldown,2,10-12,Back;Wide Grip Cable Row,2,10-12,Back;Rear Delt Flys,2,12-15,Shoulders')};
 let pick=null,draft={},saved='';
 const splits=()=>[...new Set([...Object.keys(PLAN),...(data.splits?.types||[]).filter(n=>!['Chest/Back/Shoulders','Legs/Arms'].includes(n))])];
 const current=()=>pick??day(cur()).split??'';
-const list=name=>data.plans2?.lists?.[name]||(PLAN[name]||[]).map(([ex,sets,target,muscle])=>({ex,sets,target,muscle}));
-const setList=(name,l)=>save('plans2',{lists:{...data.plans2?.lists,[name]:l}});
+const list=name=>data.plans3?.lists?.[name]||(PLAN[name]||[]).map(([ex,sets,target,muscle])=>({ex,sets,target,muscle}));
+const setList=(name,l)=>save('plans3',{lists:{...data.plans3?.lists,[name]:l}});
 let arm='';
 function rows(name){
  const today='d-'+cur(),keys=Object.keys(data).filter(k=>k.startsWith('d-')&&k<=today).sort().reverse();
@@ -142,9 +144,8 @@ function render(){
 function today(){
  const days=[...Array(7)].map((_,i)=>ago(6-i)),t=day(cur());
  const week=days.reduce((n,k)=>n+(day(k).workouts?.length?1:0),0);
- return ``+scores()+`<section><h2>Habits, last 7 days</h2><div class="scroll"><table><tr><th></th>${days.map(k=>`<th>${'SMTWTFS'[new Date(k+'T12:00').getDay()]}<br>${+k.slice(8)}</th>`).join('')}</tr>
-${habits().map((h,i)=>`<tr><th>${esc(h)}</th>${days.map(k=>{const on=!!day(k).habits?.[h];return `<td><button data-h="${i}" data-d="${k}" aria-pressed="${on}" aria-label="${esc(h)} ${k}">${on?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</table></div>
-<div class="row" style="margin-top:10px"><input id="nh" placeholder="New habit"><button data-act="addh">Add habit</button><button data-act="delh">Remove habit by name</button></div></section>
+ return ``+scores()+`<section><h2>Habit journal</h2><div class="m">${new Date(cur()+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div><div class="habits">${habits().map((h,i)=>{const on=!!t.habits?.[h];return `<div class="hab"><button data-h="${i}" data-d="${cur()}" data-sw="h:${esc(h)}" aria-pressed="${on}" class="${on?'go':''}" title="Swipe left to delete, or press Delete"><span>${esc(h)}</span><span aria-hidden="true">${on?'✓':''}</span></button>${arm==='h:'+h?`<button class="del" data-rmh="${i}" aria-label="Delete ${esc(h)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>`:''}</div>`}).join('')}</div>
+<div class="row" style="margin-top:10px"><input id="nh" placeholder="New habit"><button data-act="addh">Add habit</button></div></section>
 <section><h2>Today’s numbers</h2><div class="stats">${M.map(([k,l])=>`<label><small>${l}</small><input type="number" step="any" min="0" data-m="${k}" value="${esc(t.metrics?.[k])}" style="width:100%"></label>`).join('')}</div></section>
 
 <section><h2>Weightlifting</h2>
@@ -215,14 +216,14 @@ async function importSheet(){
   let v=(await sheets('get_values',{spreadsheetId:c.id,range:"'"+c.tab.replace(/'/g,"''")+"'!A1:Z1000"})).values||[];
   const h=v.findIndex(r=>r.some(c=>String(c).trim()==='Exercise'));
   if(h<0){say('That tab has no Exercise column header, so nothing was imported.');return}
-  const col=n=>v[h].findIndex(c=>String(c).trim().toLowerCase()===n),cell=(r,n)=>String(r[col(n)]??'').trim();
+  const col=n=>v[h].findIndex(c=>String(c).trim().toLowerCase()===n),cell=(r,n)=>String(r[col(n)]??'').replace(/\s+/g,' ').trim();
   if(col('date')<0){say('That tab has no Date column, so nothing was imported.');return}
   const blocks=[];v.slice(h+1).forEach(r=>{const t=String(r[0]??'').trim();if(t)blocks.push({name:t.replace(/^[TL]\s*-\s*/,''),rows:[]});if(cell(r,'exercise'))blocks.at(-1)?.rows.push(r)});
   const today=back(0),found=[];let dated=0;
   for(const b of blocks){
    const d=b.rows.map(r=>sheetDate(cell(r,'date')));if(!d.includes(today))continue;
    const whole=d[0]===today&&d.filter(Boolean).length===1;
-   b.rows.forEach((r,i)=>{if(!whole&&d[i]!==today)return;dated++;
+   b.rows.forEach((r,i)=>{if(!whole&&d[i]&&d[i]!==today)return;dated++;
     const reps=['set 1','set 2','set 3'].map(n=>parseFloat(cell(r,n))||0);while(reps.length&&!reps.at(-1))reps.pop();if(!reps.length)return;
     let name=cell(r,'exercise');if(name.startsWith('Bench Press ('))name='Bench Press (heavy top + 2 back-off sets)';if(name==='Dumbell Incline')name='Dumbbell Incline';
     const weight=parseFloat(cell(r,'weight'))||0,muscle=cell(r,'target muscle'),machine=cell(r,'machine type')||cell(r,'machine'),sets=+cell(r,'working sets')||reps.length,target=cell(r,'expected reps');
@@ -262,6 +263,7 @@ async function load(kind,file){
  }catch(e){status('That file couldn’t be read. Check that it’s the export type listed below.')}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset,k=cur();
+ if(s.sw&&Date.now()-swiped<400)return;
  if(s.tab||s.cal||s.mon){if(s.tab)tab=s.tab;if(s.cal)sel=s.cal;if(s.mon)mon=new Date(mon.getFullYear(),mon.getMonth()+ +s.mon,1,12);if(!s.mon){pick=null;draft={};saved='';arm=''}render();return}
  if(s.q){send(s.q);return}
  if(s.act==='ask'){send($('q').value.trim());return}
@@ -279,6 +281,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(s.act==='adds'){const v=$('ns').value.trim();if(!v||splits().some(n=>n.toLowerCase()===v.toLowerCase()))return;save('splits',{types:[...splits(),v]})}
  else if(s.act==='addc'){const min=+$('cm').value,name=$('ct').value,zone=+$('cz').value;if(!(min>0))return;edit(k,d=>{d.workouts.push({name,detail:min+' min'+(zone?', Zone '+zone:''),type:'cardio',min,zone});d.habits.Cardio=true})}
  else if(s.act==='addw'){const name=$('wn').value.trim(),w=+$('ww').value,reps=[...document.querySelectorAll('.rep')].map(i=>+i.value||0);if(!name)return;const muscle=$('tm').value.trim(),machine=$('mt').value.trim(),detail=[reps.some(r=>r)?reps.join('/')+' reps'+(w?' at '+w+' lb':''):'',muscle,machine].filter(Boolean).join(', ');edit(k,d=>{d.workouts.push({name,detail,reps,weight:w,muscle,machine});d.habits.Weightlifting=true})}
+ else if(s.rmh!=null){const gone=habits()[s.rmh];arm='';save('settings',{v:2,habits:habits().filter(h=>h!==gone)})}
  else if(s.act==='addh'||s.act==='delh'){const v=$('nh').value.trim();if(!v)return;const rest=habits().filter(h=>h.toLowerCase()!==v.toLowerCase());save('settings',{v:2,habits:s.act==='addh'?[...rest,v]:rest})}
  else return;
  render();
@@ -290,9 +293,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.m)edit(cur(),d=>{if(t.value==='')delete d.metrics[t.dataset.m];else d.metrics[t.dataset.m]=+t.value});
  if(t.type==='file'&&t.files[0])load(t.id,t.files[0]);
 });
-let swipe=null;
-function swipeStart(target,x,y){const th=target.closest?.('.plan th'),el=th?.querySelector('[data-sw]');swipe=el&&!target.closest('button')?{el,x,y,dx:0}:null}
-function swipeEnd(){if(!swipe)return;const {el,dx}=swipe,ex=el.dataset.sw;swipe=null;el.style.transform='';if(dx<-30){arm=ex;render()}else if(dx>30&&arm===ex){arm='';render()}}
+let swipe=null,swiped=0;
+function swipeStart(target,x,y){const th=target.closest?.('.plan th'),el=th?th.querySelector('[data-sw]'):target.closest?.('.hab [data-sw]');swipe=el&&!target.closest('button:not([data-sw])')?{el,x,y,dx:0}:null}
+function swipeEnd(){if(!swipe)return;const {el,dx}=swipe,ex=el.dataset.sw;swipe=null;el.style.transform='';if(Math.abs(dx)>8)swiped=Date.now();if(dx<-30){arm=ex;render()}else if(dx>30&&arm===ex){arm='';render()}}
 document.addEventListener('touchstart',e=>{const t=e.touches[0];swipeStart(e.target,t.clientX,t.clientY)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
  if(!swipe.side){if(Math.abs(dx)<6&&Math.abs(dy)<6){if(e.cancelable)e.preventDefault();return}if(Math.abs(dy)>Math.abs(dx)){swipe=null;return}swipe.side=true}
